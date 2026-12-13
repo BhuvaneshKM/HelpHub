@@ -1,7 +1,7 @@
 
 
 
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, flash
 from database import get_connection
 
 app = Flask(__name__)
@@ -37,10 +37,12 @@ def login():
 
         if user:
             session['user'] = user[0]
-            return redirect('/dashboard')
+            flash("Login successful!")
+            return redirect("/dashboard")
 
         else:
-            return "Invalid email or password"
+            flash("Invalid email or password")
+            return redirect("/login")
 
 
     return render_template('login.html')
@@ -79,6 +81,7 @@ def register():
         conn.close()
 
 
+        flash("Account created successfully!")
         return redirect("/login")
 
 
@@ -91,12 +94,50 @@ def dashboard():
     if 'user' not in session:
         return redirect("/login")
 
-    return render_template("dashboard.html")
+    conn = get_connection()
+    cur = conn.cursor()
+
+    cur.execute(
+        "SELECT COUNT(*) FROM helprequests WHERE user_id = %s",
+        (session['user'],)
+    )
+    total = cur.fetchone()[0]
+
+    cur.execute(
+        "SELECT COUNT(*) FROM helprequests WHERE user_id = %s AND status = 'Pending'",
+        (session['user'],)
+    )
+    pending = cur.fetchone()[0]
+
+    cur.execute(
+        "SELECT COUNT(*) FROM helprequests WHERE user_id = %s AND status = 'Accepted'",
+        (session['user'],)
+    )
+    accepted = cur.fetchone()[0]
+
+    cur.execute(
+        "SELECT COUNT(*) FROM helprequests WHERE user_id = %s AND status = 'Completed'",
+        (session['user'],)
+    )
+    completed = cur.fetchone()[0]
+
+    cur.close()
+    conn.close()
+
+    return render_template(
+        "dashboard.html",
+        total=total,
+        pending=pending,
+        accepted=accepted,
+        completed=completed
+    )
 
 @app.route("/logout")
 def logout():
 
     session.clear()
+
+    flash("Logged out successfully!")
 
     return redirect("/login")
 
@@ -138,6 +179,7 @@ def create_request():
 
 
         conn.commit()
+        flash("Help request submitted successfully!")
 
         cur.close()
         conn.close()
@@ -202,7 +244,7 @@ def accept_request(id):
 
 
     conn.commit()
-
+    flash("Request accepted successfully!")
     cur.close()
     conn.close()
 
