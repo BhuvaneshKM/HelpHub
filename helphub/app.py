@@ -335,8 +335,11 @@ def volunteer():
 @app.route("/accept/<int:id>")
 def accept_request(id):
 
-    conn = get_connection()
+    if 'user' not in session:
+        return redirect("/login")
 
+
+    conn = get_connection()
     cur = conn.cursor()
 
 
@@ -346,6 +349,7 @@ def accept_request(id):
         SET status='Accepted',
             volunteer_id=%s
         WHERE id=%s
+        AND status='Pending'
         """,
         (
             session['user'],
@@ -355,10 +359,12 @@ def accept_request(id):
 
 
     conn.commit()
-    flash("Request accepted successfully!")
+
     cur.close()
     conn.close()
 
+
+    flash("Request accepted successfully!")
 
     return redirect("/volunteer")
 
@@ -407,22 +413,32 @@ def complete_request(request_id):
     if 'user' not in session:
         return redirect("/login")
 
+
     conn = get_connection()
     cur = conn.cursor()
+
 
     cur.execute(
         """
         UPDATE helprequests
         SET status='Completed'
         WHERE id=%s
+        AND volunteer_id=%s
+        AND status='Accepted'
         """,
-        (request_id,)
+        (
+            request_id,
+            session['user']
+        )
     )
+
 
     conn.commit()
 
+
     cur.close()
     conn.close()
+
 
     flash("Request marked as completed!")
 

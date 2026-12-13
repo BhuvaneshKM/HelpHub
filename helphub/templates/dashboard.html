@@ -1,113 +1,69 @@
 {% extends "base.html" %}
 
-
 {% block title %}
-Dashboard
+Volunteer Dashboard
 {% endblock %}
-
-
 
 {% block content %}
 
+<h2>Volunteer Dashboard</h2>
 
-<h2>
-Welcome to HelpHub Dashboard
-</h2>
-
+<p>View and manage help requests from the community.</p>
 
 <div class="card-container">
 
+{% if requests %}
+
+    {% for request in requests %}
+
+    <div class="card">
+
+        <h3>{{ request[1] }}</h3>
+
+        <p><strong>Category:</strong> {{ request[2] }}</p>
+
+        <p><strong>Description:</strong> {{ request[3] }}</p>
+
+        <p><strong>Location:</strong> {{ request[4] }}</p>
+
+        <p><strong>Status:</strong> {{ request[5] }}</p>
+
+        {% if request[5] == "Pending" %}
+
+            <a class="button" href="/accept/{{ request[0] }}">
+                Accept Request
+            </a>
+
+        {% elif request[5] == "Accepted" %}
+
+            <a class="button" href="/complete/{{ request[0] }}">
+                Mark as Completed
+            </a>
+
+        {% elif request[5] == "Completed" %}
+
+            <button disabled>
+                ✅ Completed
+            </button>
+
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
 
 <div class="card">
 
-<h3>
-Create Help Request
-</h3>
+    <h3>No Requests Available</h3>
 
-<p>
-Ask for help from nearby volunteers.
-</p>
-
-<a class="button" href="/create-request">
-Create Request
-</a>
+    <p>There are currently no help requests.</p>
 
 </div>
 
-
-
-<div class="card">
-
-<h3>
-My Requests
-</h3>
-
-<p>
-View your submitted requests.
-</p>
-
-<a class="button" href="/my-requests">
-My Requests
-</a>
+{% endif %}
 
 </div>
-
-
-
-<div class="card">
-
-<h3>
-Profile
-</h3>
-
-<p>
-View your account information.
-</p>
-
-<a class="button" href="/profile">
-Profile
-</a>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>
-Volunteer Dashboard
-</h3>
-
-<p>
-Accept and help nearby requests.
-</p>
-
-<a class="button" href="/volunteer">
-Volunteer
-</a>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>
-Logout
-</h3>
-
-<p>
-Logout securely from HelpHub.
-</p>
-
-<a class="button" href="/logout">
-Logout
-</a>
-
-</div>
-
-
-</div>
-
 
 {% endblock %}
