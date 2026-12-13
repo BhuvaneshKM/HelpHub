@@ -15,79 +15,121 @@ Volunteer Dashboard
 </h2>
 
 
+<form method="GET" action="/volunteer">
+
+    <input
+    type="text"
+    name="search"
+    placeholder="Search category or location"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+
+
+<br>
+
+
 
 <div class="card-container">
 
 
-{% for request in requests %}
+{% if requests %}
+
+
+    {% for request in requests %}
+
+
+    <div class="card">
+
+
+        <h3>
+            {{ request[1] }}
+        </h3>
+
+
+        <p>
+            <strong>Category:</strong> {{ request[2] }}
+        </p>
+
+
+        <p>
+            <strong>Description:</strong> {{ request[3] }}
+        </p>
+
+
+        <p>
+            <strong>Location:</strong> {{ request[4] }}
+        </p>
+
+
+        <p>
+            <strong>Status:</strong> {{ request[5] }}
+        </p>
 
 
 
-<div class="card">
+        {% if request[5] == "Pending" %}
 
 
-<h3>
-{{ request[1] }}
-</h3>
-
-
-<p>
-<strong>Category:</strong> {{ request[2] }}
-</p>
-
-
-<p>
-<strong>Description:</strong> {{ request[3] }}
-</p>
-
-
-<p>
-<strong>Location:</strong> {{ request[4] }}
-</p>
-
-
-<p>
-<strong>Status:</strong> {{ request[5] }}
-</p>
+            <a class="button" href="/accept/{{ request[0] }}">
+                Accept Request
+            </a>
 
 
 
-{% if request[5] == "Pending" %}
+        {% elif request[5] == "Accepted" %}
 
 
-<a class="button" href="/accept/{{ request[0] }}">
-Accept Request
-</a>
+            <a class="button" href="/complete/{{ request[0] }}">
+                Mark as Completed
+            </a>
+
+
+
+        {% elif request[5] == "Completed" %}
+
+
+            <p>
+                ✅ Request Completed
+            </p>
+
+
+        {% endif %}
+
+
+
+    </div>
+
+
+
+    {% endfor %}
+
 
 
 {% else %}
 
 
-<p>
-Request Accepted
-</p>
+
+    <div class="card">
+
+        <h3>
+            No Requests Available
+        </h3>
+
+        <p>
+            There are no pending help requests currently.
+        </p>
+
+    </div>
+
 
 
 {% endif %}
-
-
-
-</div>
-
-
-{% else %}
-
-
-<div class="card">
-
-<p>
-No available requests.
-</p>
-
-</div>
-
-
-{% endfor %}
 
 
 
