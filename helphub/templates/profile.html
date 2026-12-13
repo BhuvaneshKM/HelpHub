@@ -1,43 +1,47 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-<title>Profile</title>
-<link rel="stylesheet" href="/static/style.css">
-</head>
+{% extends "base.html" %}
 
 
-<body>
+{% block title %}
+Profile
+{% endblock %}
 
 
-<h2>My Profile</h2>
+
+{% block content %}
+
+
+<h2>
+My Profile
+</h2>
+
 
 
 <div class="card">
 
-<h3>{{ user[0] }}</h3>
+
+<h3>
+{{ user[0] }}
+</h3>
+
 
 <p>
-Email: {{ user[1] }}
+<strong>Email:</strong> {{ user[1] }}
 </p>
 
-<p>
-Phone: {{ user[2] }}
-</p>
 
 <p>
-Address: {{ user[3] }}
+<strong>Phone:</strong> {{ user[2] }}
 </p>
+
+
+<p>
+<strong>Address:</strong> {{ user[3] }}
+</p>
+
 
 
 </div>
 
 
-<a class="button" href="/dashboard">
-Back to Dashboard
-</a>
 
-
-</body>
-
-</html>
+{% endblock %}
