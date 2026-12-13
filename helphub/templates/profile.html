@@ -1,47 +1,29 @@
 {% extends "base.html" %}
 
-
 {% block title %}
 Profile
 {% endblock %}
 
-
-
 {% block content %}
 
-
-<h2>
-My Profile
-</h2>
-
-
+<h2>My Profile</h2>
 
 <div class="card">
 
+    <h3>{{ user[0] }}</h3>
 
-<h3>
-{{ user[0] }}
-</h3>
+    <p><strong>Email:</strong> {{ user[1] }}</p>
 
+    <p><strong>Phone:</strong> {{ user[2] }}</p>
 
-<p>
-<strong>Email:</strong> {{ user[1] }}
-</p>
+    <p><strong>Address:</strong> {{ user[3] }}</p>
 
+    <br>
 
-<p>
-<strong>Phone:</strong> {{ user[2] }}
-</p>
-
-
-<p>
-<strong>Address:</strong> {{ user[3] }}
-</p>
-
-
+    <a href="/edit-profile" class="button">
+        Edit Profile
+    </a>
 
 </div>
-
-
 
 {% endblock %}

@@ -290,6 +290,87 @@ def about():
 def contact():
     return render_template("contact.html")
 
+@app.route("/complete/<int:request_id>")
+def complete_request():
+
+    if 'user' not in session:
+        return redirect("/login")
+
+    conn = get_connection()
+    cur = conn.cursor()
+
+    cur.execute(
+        """
+        UPDATE helprequests
+        SET status='Completed'
+        WHERE id=%s
+        """,
+        (request)
+    )
+
+    conn.commit()
+
+    cur.close()
+    conn.close()
+
+    flash("Request marked as completed!")
+
+    return redirect("/volunteer")
+
+@app.route("/edit-profile", methods=["GET", "POST"])
+def edit_profile():
+
+    if 'user' not in session:
+        return redirect("/login")
+
+    conn = get_connection()
+    cur = conn.cursor()
+
+    if request.method == "POST":
+
+        name = request.form["name"]
+        phone = request.form["phone"]
+        address = request.form["address"]
+
+        cur.execute(
+            """
+            UPDATE users
+            SET name=%s,
+                phone=%s,
+                address=%s
+            WHERE id=%s
+            """,
+            (name, phone, address, session["user"])
+        )
+
+        conn.commit()
+
+        flash("Profile updated successfully!")
+
+        cur.close()
+        conn.close()
+
+        return redirect("/profile")
+
+    cur.execute(
+        """
+        SELECT name,email,phone,address
+        FROM users
+        WHERE id=%s
+        """,
+        (session["user"],)
+    )
+
+    user = cur.fetchone()
+
+    cur.close()
+    conn.close()
+
+    return render_template(
+        "edit_profile.html",
+        user=user
+    )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
