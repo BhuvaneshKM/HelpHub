@@ -89,6 +89,13 @@ def register():
 def dashboard():
     return render_template("dashboard.html")
 
+@app.route("/logout")
+def logout():
+
+    session.clear()
+
+    return redirect("/login")
+
 
 @app.route("/create-request", methods=["GET","POST"])
 def create_request():
