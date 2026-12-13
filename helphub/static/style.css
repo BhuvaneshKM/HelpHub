@@ -1,194 +1,160 @@
-/* ---------- General Styling ---------- */
-
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 
 body {
-
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 0;
-    background: #f4f7fb;
+    background: #f5f7fb;
     color: #333;
-
 }
 
 
-/* ---------- Header ---------- */
 
+/* Header */
 
 header {
-
-    background: #1f4e79;
+    background: #1f6feb;
     color: white;
     padding: 20px;
     text-align: center;
-
 }
 
 
 header h1 {
-
-    margin: 5px;
-    font-size: 35px;
-
+    margin-bottom: 5px;
 }
 
-
-header p {
-
-    font-size: 18px;
-
-}
-
-
-
-/* ---------- Navigation ---------- */
 
 
 nav {
-
     margin-top: 15px;
-
 }
 
 
 nav a {
-
     color: white;
     text-decoration: none;
     margin: 10px;
     font-weight: bold;
-
 }
+
 
 
 nav a:hover {
-
     text-decoration: underline;
-
 }
 
 
 
-/* ---------- Hero Section ---------- */
+/* Main content */
 
+main {
+    padding: 30px;
+}
+
+
+
+/* Hero */
 
 .hero {
-
     text-align: center;
-    padding: 70px 20px;
-    background: white;
-
+    padding: 50px 20px;
 }
 
 
 .hero h2 {
-
     font-size: 35px;
-    color: #1f4e79;
-
-}
-
-
-.hero p {
-
-    font-size: 18px;
-    max-width: 700px;
-    margin: auto;
-
+    margin-bottom: 15px;
 }
 
 
 
-/* ---------- Buttons ---------- */
-
+/* Buttons */
 
 .button,
 button {
 
     display: inline-block;
-    background: #3498db;
+    background: #1f6feb;
     color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
-    text-decoration: none;
-    cursor: pointer;
-    margin: 10px;
 
+    padding: 10px 20px;
+
+    border-radius: 8px;
+
+    border: none;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    margin-top: 10px;
 }
+
 
 
 .button:hover,
 button:hover {
 
-    background: #217dbb;
+    opacity: 0.85;
 
 }
 
 
 
-/* ---------- Cards ---------- */
+/* Cards */
+
+.card-container {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    justify-content: center;
+
+}
+
 
 
 .card {
 
     background: white;
-    width: 280px;
+
+    width: 300px;
+
     padding: 25px;
-    margin: 20px;
-    display: inline-block;
-    vertical-align: top;
+
     border-radius: 12px;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 
 }
+
 
 
 .card h3 {
 
-    color: #1f4e79;
+    margin-bottom: 15px;
 
 }
 
 
 
-/* ---------- Sections ---------- */
+/* Forms */
 
+.form-container {
 
-section {
+    max-width: 400px;
 
-    padding: 40px;
-    text-align: center;
-
-}
-
-
-section h2 {
-
-    color: #1f4e79;
+    margin: auto;
 
 }
 
-
-
-/* ---------- Forms ---------- */
-
-
-form {
-
-    background: white;
-    width: 400px;
-    max-width: 90%;
-    margin: 30px auto;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-
-}
 
 
 input,
@@ -196,83 +162,62 @@ textarea,
 select {
 
     width: 100%;
+
     padding: 12px;
+
     margin: 10px 0;
+
+    border-radius: 6px;
+
     border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
 
 }
+
 
 
 textarea {
 
     height: 120px;
-}
-
-
-
-/* ---------- Dashboard ---------- */
-
-
-.dashboard {
-
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-
-}
-
-
-.dashboard .card {
-
-    text-align: center;
-
-}
-
-
-.dashboard .card h3 {
-
-    font-size: 25px;
 
 }
 
 
 
-/* ---------- Footer ---------- */
-
+/* Footer */
 
 footer {
 
-    background: #1f4e79;
+    background: #222;
+
     color: white;
+
     text-align: center;
+
     padding: 15px;
+
     margin-top: 40px;
 
 }
 
 
 
-/* ---------- Mobile Support ---------- */
+/* Mobile */
 
-
-@media(max-width:600px){
-
+@media(max-width:700px){
 
     nav a {
 
-        display: block;
-        margin: 10px;
+        display:block;
+
+        margin:10px;
 
     }
 
 
     .card {
 
-        width: 90%;
+        width:90%;
 
     }
-
 
 }
