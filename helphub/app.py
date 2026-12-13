@@ -1,0 +1,156 @@
+
+
+
+from flask import Flask, render_template, request, redirect, session
+from database import get_connection
+
+app = Flask(__name__)
+app.secret_key = "helphub_secret_key"
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+
+    if request.method == 'POST':
+
+        email = request.form['email']
+        password = request.form['password']
+
+        conn = get_connection()
+
+        cur = conn.cursor()
+
+        cur.execute(
+            "SELECT * FROM users WHERE email=%s AND password=%s",
+            (email, password)
+        )
+
+        user = cur.fetchone()
+
+        cur.close()
+        conn.close()
+
+        if user:
+            session['user'] = user[0]
+            return redirect('/dashboard')
+
+        else:
+            return "Invalid email or password"
+
+
+    return render_template('login.html')
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        name = request.form["name"]
+        email = request.form["email"]
+        phone = request.form["phone"]
+        password = request.form["password"]
+        address = request.form["address"]
+
+
+        conn = get_connection()
+
+        cur = conn.cursor()
+
+        
+        cur.execute(
+            """
+            INSERT INTO users
+            (name, email, password, phone, address)
+            VALUES (%s,%s,%s,%s,%s)
+            """,
+            (name, email, password, phone, address)
+        )
+
+
+        conn.commit()
+
+        cur.close()
+        conn.close()
+
+
+        return redirect("/login")
+
+
+    return render_template("register.html")
+
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+
+@app.route("/create-request", methods=["GET","POST"])
+def create_request():
+
+    if request.method == "POST":
+
+        title = request.form["title"]
+        description = request.form["description"]
+        location = request.form["location"]
+
+
+        conn = get_connection()
+
+        cur = conn.cursor()
+
+
+        cur.execute(
+            """
+            INSERT INTO help_requests
+            (title, description, location)
+            VALUES (%s,%s,%s)
+            """,
+            (title, description, location)
+        )
+
+
+        conn.commit()
+
+        cur.close()
+        conn.close()
+
+
+        return redirect("/dashboard")
+
+
+    return render_template("create_request.html")
+
+
+@app.route("/my-requests")
+def my_requests():
+    return render_template("my_requests.html")
+
+
+@app.route("/volunteer")
+def volunteer():
+    return render_template("volunteer_dashboard.html")
+
+
+@app.route("/profile")
+def profile():
+    return render_template("profile.html")
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

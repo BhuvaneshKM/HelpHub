@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login - HelpHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Login to HelpHub</h2>
+
+    <form method="POST" action="/login">
+
+        <label>Email</label>
+
+        <input 
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        required>
+
+
+        <label>Password</label>
+
+        <input 
+        type="password"
+        name="password"
+        placeholder="Enter your password"
+        required>
+
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+
+    <p>
+        Don't have an account?
+        <a href="/register">
+            Create new account
+        </a>
+    </p>
+
+
+</div>
+
+</body>
+
+</html>
