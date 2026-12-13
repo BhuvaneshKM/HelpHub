@@ -1,70 +1,92 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>HelpHub</title>
-<link rel="stylesheet" href="/static/style.css">
-</head>
+{% extends "base.html" %}
 
-<body>
 
-<header>
-<h1>HelpHub</h1>
-<p>Neighbourhood Help Exchange</p>
+{% block title %}
+Home
+{% endblock %}
 
-<nav>
-<a href="/">Home</a>
-<a href="/login">Login</a>
-<a href="/register">Register</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
-</nav>
 
-</header>
+
+{% block content %}
 
 
 <section class="hero">
 
-<h2>Helping Hands, Stronger Communities</h2>
+<h2>
+Helping Hands, Stronger Communities
+</h2>
+
 
 <p>
 Connect with people nearby and provide help for everyday needs.
 </p>
 
+
 <a class="button" href="/register">
 Join HelpHub
 </a>
 
+
 </section>
+
+
 
 
 <section>
 
-<h2>Our Services</h2>
+<h2>
+Our Services
+</h2>
 
-<div class="card">
-<h3>🛒 Grocery Help</h3>
-<p>Support for grocery collection.</p>
-</div>
-
-
-<div class="card">
-<h3>👵 Elderly Assistance</h3>
-<p>Help elderly people in daily activities.</p>
-</div>
 
 
 <div class="card">
-<h3>📦 Carry Items</h3>
-<p>Get help carrying heavy items.</p>
+
+<h3>
+🛒 Grocery Help
+</h3>
+
+<p>
+Support for grocery collection.
+</p>
+
 </div>
+
+
+
+
+<div class="card">
+
+<h3>
+👵 Elderly Assistance
+</h3>
+
+<p>
+Help elderly people in daily activities.
+</p>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h3>
+📦 Carry Items
+</h3>
+
+<p>
+Get help carrying heavy items.
+</p>
+
+</div>
+
+
 
 </section>
 
 
-<footer>
-<p>© 2026 HelpHub</p>
-</footer>
 
-
-</body>
-</html>
+{% endblock %}
