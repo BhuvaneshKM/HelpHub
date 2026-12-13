@@ -87,6 +87,10 @@ def register():
 
 @app.route("/dashboard")
 def dashboard():
+
+    if 'user' not in session:
+        return redirect("/login")
+
     return render_template("dashboard.html")
 
 @app.route("/logout")
@@ -99,6 +103,9 @@ def logout():
 
 @app.route("/create-request", methods=["GET","POST"])
 def create_request():
+
+    if 'user' not in session:
+        return redirect("/login")
 
     if request.method == "POST":
 
@@ -143,7 +150,9 @@ def create_request():
 
 @app.route("/my-requests")
 def my_requests():
-    return render_template("my_requests.html")
+
+    if 'user' not in session:
+        return redirect("/login")
 
 
 @app.route("/volunteer")
@@ -202,6 +211,9 @@ def accept_request(id):
 
 @app.route("/profile")
 def profile():
+
+    if 'user' not in session:
+        return redirect("/login")
 
     conn = get_connection()
 
