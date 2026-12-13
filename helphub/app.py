@@ -96,6 +96,7 @@ def create_request():
     if request.method == "POST":
 
         title = request.form["title"]
+        category = request.form["category"]
         description = request.form["description"]
         location = request.form["location"]
 
@@ -107,11 +108,18 @@ def create_request():
 
         cur.execute(
             """
-            INSERT INTO help_requests
-            (title, description, location)
-            VALUES (%s,%s,%s)
+            INSERT INTO helprequests
+            (user_id, title, category, description, location, status)
+            VALUES (%s,%s,%s,%s,%s,%s)
             """,
-            (title, description, location)
+            (
+                session['user'],
+                title,
+                category,
+                description,
+                location,
+                "Pending"
+            )
         )
 
 
@@ -126,7 +134,6 @@ def create_request():
 
     return render_template("create_request.html")
 
-
 @app.route("/my-requests")
 def my_requests():
     return render_template("my_requests.html")
@@ -134,8 +141,57 @@ def my_requests():
 
 @app.route("/volunteer")
 def volunteer():
-    return render_template("volunteer_dashboard.html")
 
+    conn = get_connection()
+
+    cur = conn.cursor()
+
+    cur.execute(
+        """
+        SELECT id, title, category, description, location, status
+        FROM helprequests
+        WHERE status='Pending'
+        """
+    )
+
+    requests = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template(
+        "volunteer_dashboard.html",
+        requests=requests
+    )
+@app.route("/accept/<int:id>")
+def accept_request(id):
+
+    conn = get_connection()
+
+    cur = conn.cursor()
+
+
+    cur.execute(
+        """
+        UPDATE helprequests
+        SET status='Accepted',
+            volunteer_id=%s
+        WHERE id=%s
+        """,
+        (
+            session['user'],
+            id
+        )
+    )
+
+
+    conn.commit()
+
+    cur.close()
+    conn.close()
+
+
+    return redirect("/volunteer")
 
 @app.route("/profile")
 def profile():

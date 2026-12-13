@@ -6,30 +6,42 @@
 <link rel="stylesheet" href="/static/style.css">
 </head>
 
-
 <body>
 
+<h2>Available Help Requests</h2>
 
-<h1>Volunteer Dashboard</h1>
 
+{% for request in requests %}
 
 <div class="card">
 
-<h3>Grocery Help Needed</h3>
+<h3>{{request[1]}}</h3>
 
-<p>Location: Coimbatore</p>
+<p>
+Category: {{request[2]}}
+</p>
+
+<p>
+Description: {{request[3]}}
+</p>
+
+<p>
+Location: {{request[4]}}
+</p>
+
+<p>
+Status: {{request[5]}}
+</p>
 
 
-<form>
-
-<button>
-Accept
-</button>
-
-</form>
+<a class="button" href="/accept/{{request[0]}}">
+Accept Request
+</a>
 
 
 </div>
+
+{% endfor %}
 
 
 </body>
