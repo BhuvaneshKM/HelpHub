@@ -195,7 +195,29 @@ def accept_request(id):
 
 @app.route("/profile")
 def profile():
-    return render_template("profile.html")
+
+    conn = get_connection()
+
+    cur = conn.cursor()
+
+    cur.execute(
+        """
+        SELECT name, email, phone, address
+        FROM users
+        WHERE id=%s
+        """,
+        (session['user'],)
+    )
+
+    user = cur.fetchone()
+
+    cur.close()
+    conn.close()
+
+    return render_template(
+        "profile.html",
+        user=user
+    )
 
 
 @app.route("/about")

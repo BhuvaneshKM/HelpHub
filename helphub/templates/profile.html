@@ -10,19 +10,32 @@
 <body>
 
 
-<h2>User Profile</h2>
+<h2>My Profile</h2>
 
 
 <div class="card">
 
-<p>Name: User</p>
+<h3>{{ user[0] }}</h3>
 
-<p>Email: user@gmail.com</p>
+<p>
+Email: {{ user[1] }}
+</p>
 
-<p>Role: Volunteer/User</p>
+<p>
+Phone: {{ user[2] }}
+</p>
+
+<p>
+Address: {{ user[3] }}
+</p>
 
 
 </div>
+
+
+<a class="button" href="/dashboard">
+Back to Dashboard
+</a>
 
 
 </body>
