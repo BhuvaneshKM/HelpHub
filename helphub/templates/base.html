@@ -3,11 +3,11 @@
 
 <head>
 
-<title>
-{% block title %}HelpHub{% endblock %}
-</title>
+    <title>
+        {% block title %}HelpHub{% endblock %}
+    </title>
 
-<link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 
 </head>
 
@@ -17,68 +17,132 @@
 
 <header>
 
-<h1>HelpHub</h1>
+    <h1>
+        HelpHub
+    </h1>
 
-<p>Neighbourhood Help Exchange</p>
-
-
-<nav>
-
-<a href="/">Home</a>
-
-{% if session.get('user') %}
-
-<a href="/dashboard">Dashboard</a>
-
-<a href="/create-request">Create Request</a>
-
-<a href="/my-requests">My Requests</a>
-
-<a href="/profile">Profile</a>
-
-<a href="/volunteer">Volunteer</a>
-
-<a href="/logout">Logout</a>
+    <p>
+        Neighbourhood Help Exchange
+    </p>
 
 
-{% else %}
+    <nav>
 
-<a href="/login">Login</a>
-
-<a href="/register">Register</a>
-
-{% endif %}
+        <a href="/">
+            Home
+        </a>
 
 
-<a href="/about">About</a>
+        {% if session.get('user') %}
 
-<a href="/contact">Contact</a>
+            <a href="/dashboard">
+                Dashboard
+            </a>
 
 
-</nav>
+            <a href="/create-request">
+                Create Request
+            </a>
+
+
+            <a href="/my-requests">
+                My Requests
+            </a>
+
+
+            <a href="/profile">
+                Profile
+            </a>
+
+
+            <a href="/volunteer">
+                Volunteer
+            </a>
+
+
+            <a href="/logout">
+                Logout
+            </a>
+
+
+        {% else %}
+
+            <a href="/login">
+                Login
+            </a>
+
+
+            <a href="/register">
+                Register
+            </a>
+
+
+        {% endif %}
+
+
+        <a href="/about">
+            About
+        </a>
+
+
+        <a href="/contact">
+            Contact
+        </a>
+
+
+    </nav>
 
 
 </header>
 
 
 
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="flash">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+
+
+
+<!-- Page Content -->
+
 <main>
 
-{% block content %}
 
-{% endblock %}
+    {% block content %}
+
+    {% endblock %}
+
 
 </main>
 
 
 
+
+
 <footer>
 
-<p>
-© 2026 HelpHub
-</p>
+    <p>
+        © 2026 HelpHub
+    </p>
 
 </footer>
+
 
 
 </body>
