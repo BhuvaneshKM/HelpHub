@@ -1,49 +1,98 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-<title>Volunteer Dashboard</title>
-<link rel="stylesheet" href="/static/style.css">
-</head>
 
-<body>
+{% block title %}
+Volunteer Dashboard
+{% endblock %}
 
-<h2>Available Help Requests</h2>
+
+
+{% block content %}
+
+
+<h2>
+Volunteer Dashboard
+</h2>
+
+
+
+<div class="card-container">
 
 
 {% for request in requests %}
 
+
+
 <div class="card">
 
-<h3>{{request[1]}}</h3>
+
+<h3>
+{{ request[1] }}
+</h3>
+
 
 <p>
-Category: {{request[2]}}
-</p>
-
-<p>
-Description: {{request[3]}}
-</p>
-
-<p>
-Location: {{request[4]}}
-</p>
-
-<p>
-Status: {{request[5]}}
+<strong>Category:</strong> {{ request[2] }}
 </p>
 
 
-<a class="button" href="/accept/{{request[0]}}">
+<p>
+<strong>Description:</strong> {{ request[3] }}
+</p>
+
+
+<p>
+<strong>Location:</strong> {{ request[4] }}
+</p>
+
+
+<p>
+<strong>Status:</strong> {{ request[5] }}
+</p>
+
+
+
+{% if request[5] == "Pending" %}
+
+
+<a class="button" href="/accept/{{ request[0] }}">
 Accept Request
 </a>
 
 
+{% else %}
+
+
+<p>
+Request Accepted
+</p>
+
+
+{% endif %}
+
+
+
 </div>
+
+
+{% else %}
+
+
+<div class="card">
+
+<p>
+No available requests.
+</p>
+
+</div>
+
 
 {% endfor %}
 
 
-</body>
 
-</html>
+</div>
+
+
+
+{% endblock %}
