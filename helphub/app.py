@@ -62,32 +62,69 @@ def register():
         name = request.form["name"]
         email = request.form["email"]
         phone = request.form["phone"]
-        password = generate_password_hash(request.form["password"])
+        password = request.form["password"]
         address = request.form["address"]
 
 
-        conn = get_connection()
+        # Check empty fields
+        if not name or not email or not phone or not password or not address:
+            flash("Please fill all fields!")
+            return redirect("/register")
 
+
+        conn = get_connection()
         cur = conn.cursor()
 
-        
+
+        # Check duplicate email
+        cur.execute(
+            "SELECT * FROM users WHERE email=%s",
+            (email,)
+        )
+
+        existing_user = cur.fetchone()
+
+
+        if existing_user:
+
+            flash("Email already registered!")
+
+            cur.close()
+            conn.close()
+
+            return redirect("/register")
+
+
+        # Hash password before storing
+        hashed_password = generate_password_hash(password)
+
+
+        # Insert new user
         cur.execute(
             """
             INSERT INTO users
             (name, email, password, phone, address)
             VALUES (%s,%s,%s,%s,%s)
             """,
-            (name, email, password, phone, address)
+            (
+                name,
+                email,
+                hashed_password,
+                phone,
+                address
+            )
         )
 
 
         conn.commit()
+
 
         cur.close()
         conn.close()
 
 
         flash("Account created successfully!")
+
         return redirect("/login")
 
 
@@ -148,11 +185,13 @@ def logout():
     return redirect("/login")
 
 
+
 @app.route("/create-request", methods=["GET","POST"])
 def create_request():
 
     if 'user' not in session:
         return redirect("/login")
+
 
     if request.method == "POST":
 
@@ -162,8 +201,12 @@ def create_request():
         location = request.form["location"]
 
 
-        conn = get_connection()
+        if not title or not category or not description or not location:
+            flash("Please fill all fields!")
+            return redirect("/create-request")
 
+
+        conn = get_connection()
         cur = conn.cursor()
 
 
@@ -185,11 +228,12 @@ def create_request():
 
 
         conn.commit()
-        flash("Help request submitted successfully!")
 
         cur.close()
         conn.close()
 
+
+        flash("Help request submitted successfully!")
 
         return redirect("/dashboard")
 
@@ -234,27 +278,60 @@ def my_requests():
 @app.route("/volunteer")
 def volunteer():
 
-    conn = get_connection()
+    if 'user' not in session:
+        return redirect("/login")
 
+
+    search = request.args.get("search")
+
+
+    conn = get_connection()
     cur = conn.cursor()
 
-    cur.execute(
-        """
-        SELECT id, title, category, description, location, status
-        FROM helprequests
-        WHERE status='Pending'
-        """
-    )
+
+    if search:
+
+        cur.execute(
+            """
+            SELECT id, title, category, description, location, status
+            FROM helprequests
+            WHERE status='Pending'
+            AND (
+                category ILIKE %s
+                OR location ILIKE %s
+                OR title ILIKE %s
+            )
+            """,
+            (
+                "%" + search + "%",
+                "%" + search + "%",
+                "%" + search + "%"
+            )
+        )
+
+    else:
+
+        cur.execute(
+            """
+            SELECT id, title, category, description, location, status
+            FROM helprequests
+            WHERE status='Pending'
+            """
+        )
+
 
     requests = cur.fetchall()
 
+
     cur.close()
     conn.close()
+
 
     return render_template(
         "volunteer_dashboard.html",
         requests=requests
     )
+
 @app.route("/accept/<int:id>")
 def accept_request(id):
 
