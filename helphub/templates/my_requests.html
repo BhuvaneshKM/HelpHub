@@ -49,6 +49,14 @@ My Help Requests
 <strong>Status:</strong> {{ request[5] }}
 </p>
 
+{% if request[5] == "Pending" %}
+
+<a class="button" 
+href="/delete-request/{{ request[0] }}">
+Cancel Request
+</a>
+
+{% endif %}
 
 
 </div>

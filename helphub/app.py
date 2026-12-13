@@ -2,6 +2,7 @@
 
 
 from flask import Flask, render_template, request, redirect, session, flash
+from werkzeug.security import generate_password_hash, check_password_hash
 from database import get_connection
 
 app = Flask(__name__)
@@ -22,12 +23,11 @@ def login():
         password = request.form['password']
 
         conn = get_connection()
-
         cur = conn.cursor()
 
         cur.execute(
-            "SELECT * FROM users WHERE email=%s AND password=%s",
-            (email, password)
+            "SELECT * FROM users WHERE email=%s",
+            (email,)
         )
 
         user = cur.fetchone()
@@ -35,13 +35,19 @@ def login():
         cur.close()
         conn.close()
 
-        if user:
+
+        if user and check_password_hash(user[3], password):
+
             session['user'] = user[0]
+
             flash("Login successful!")
+
             return redirect("/dashboard")
 
         else:
+
             flash("Invalid email or password")
+
             return redirect("/login")
 
 
@@ -56,7 +62,7 @@ def register():
         name = request.form["name"]
         email = request.form["email"]
         phone = request.form["phone"]
-        password = request.form["password"]
+        password = generate_password_hash(request.form["password"])
         address = request.form["address"]
 
 
@@ -197,6 +203,34 @@ def my_requests():
         return redirect("/login")
 
 
+    conn = get_connection()
+
+    cur = conn.cursor()
+
+
+    cur.execute(
+        """
+        SELECT id, title, category, description, location, status
+        FROM helprequests
+        WHERE user_id=%s
+        """,
+        (session['user'],)
+    )
+
+
+    requests = cur.fetchall()
+
+
+    cur.close()
+    conn.close()
+
+
+    return render_template(
+        "my_requests.html",
+        requests=requests
+    )
+
+
 @app.route("/volunteer")
 def volunteer():
 
@@ -291,7 +325,7 @@ def contact():
     return render_template("contact.html")
 
 @app.route("/complete/<int:request_id>")
-def complete_request():
+def complete_request(request_id):
 
     if 'user' not in session:
         return redirect("/login")
@@ -305,7 +339,7 @@ def complete_request():
         SET status='Completed'
         WHERE id=%s
         """,
-        (request)
+        (request_id,)
     )
 
     conn.commit()
@@ -371,6 +405,41 @@ def edit_profile():
         user=user
     )
 
+@app.route("/delete-request/<int:request_id>")
+def delete_request(request_id):
+
+    if 'user' not in session:
+        return redirect("/login")
+
+
+    conn = get_connection()
+    cur = conn.cursor()
+
+
+    cur.execute(
+        """
+        DELETE FROM helprequests
+        WHERE id=%s
+        AND user_id=%s
+        AND status='Pending'
+        """,
+        (
+            request_id,
+            session['user']
+        )
+    )
+
+
+    conn.commit()
+
+
+    cur.close()
+    conn.close()
+
+
+    flash("Request cancelled successfully!")
+
+    return redirect("/my-requests")
 
 if __name__ == "__main__":
     app.run(debug=True)
