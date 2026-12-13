@@ -1,48 +1,95 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-<title>Create Request</title>
-<link rel="stylesheet" href="/static/style.css">
-</head>
+{% extends "base.html" %}
 
 
-<body>
+{% block title %}
+Create Request
+{% endblock %}
 
 
-<h2>Create Help Request</h2>
+
+{% block content %}
+
+
+<h2>
+Create Help Request
+</h2>
+
+
+
+<div class="form-container">
 
 
 <form method="POST">
 
 
-<input 
+<label>
+Title
+</label>
+
+<input
+type="text"
 name="title"
-placeholder="Request Title">
+placeholder="Enter request title"
+required
+>
 
 
-<select name="category">
 
-<option>Grocery</option>
-<option>Medicine</option>
-<option>Elderly Help</option>
-<option>Carry Items</option>
+<label>
+Category
+</label>
+
+<select name="category" required>
+
+<option value="">
+Select Category
+</option>
+
+<option value="Grocery">
+Grocery Help
+</option>
+
+<option value="Medicine">
+Medicine Help
+</option>
+
+<option value="Elderly Assistance">
+Elderly Assistance
+</option>
+
+<option value="Carry Items">
+Carry Items
+</option>
 
 </select>
 
 
-<textarea 
+
+<label>
+Description
+</label>
+
+<textarea
 name="description"
-placeholder="Description">
-</textarea>
+placeholder="Describe your requirement"
+required></textarea>
 
 
-<input 
+
+<label>
+Location
+</label>
+
+<input
+type="text"
 name="location"
-placeholder="Location">
+placeholder="Enter location"
+required
+>
 
 
-<button>
+
+<button type="submit">
 Submit Request
 </button>
 
@@ -50,6 +97,7 @@ Submit Request
 </form>
 
 
-</body>
+</div>
 
-</html>
+
+{% endblock %}
