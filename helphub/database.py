@@ -9,6 +9,9 @@ def get_connection():
     if database_url:
         conn = psycopg2.connect(database_url)
 
+    elif os.environ.get("VERCEL") == "1":
+        raise RuntimeError("Set DATABASE_URL in the Vercel project environment.")
+
     else:
         conn = psycopg2.connect(
             host="localhost",

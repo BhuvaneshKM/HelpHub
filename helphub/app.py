@@ -1,12 +1,18 @@
 
 
 
+import os
+import secrets
+
 from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from database import get_connection
 
-app = Flask(__name__)
-app.secret_key = "helphub_secret_key"
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
+secret_key = os.environ.get("SECRET_KEY")
+if not secret_key and os.environ.get("VERCEL") == "1":
+    raise RuntimeError("Set SECRET_KEY in the Vercel project environment.")
+app.secret_key = secret_key or secrets.token_hex(32)
 
 
 @app.route("/")
